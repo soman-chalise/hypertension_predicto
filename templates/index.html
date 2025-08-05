@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Hypertension Predictor</title>
+</head>
+<body>
+    <h1>Hypertension Prediction</h1>
+
+    <form method="post">
+        Age: <input type="number" name="Age" required><br>
+        Salt Intake: <input type="number" step="0.1" name="Salt_Intake" required><br>
+        Stress Score (0-10): <input type="number" name="Stress_Score" required><br>
+        BP History: 
+        <select name="BP_History">
+            <option>Normal</option>
+            <option>Prehypertension</option>
+            <option>Hypertension</option>
+        </select><br>
+        Sleep Duration: <input type="number" step="0.1" name="Sleep_Duration" required><br>
+        BMI: <input type="number" step="0.1" name="BMI" required><br>
+        Medication:
+        <select name="Medication">
+            <option>None</option>
+            <option>ACE Inhibitor</option>
+            <option>Beta Blocker</option>
+            <option>Diuretic</option>
+            <option>Other</option>
+        </select><br>
+        Family History:
+        <select name="Family_History">
+            <option>Yes</option>
+            <option>No</option>
+        </select><br>
+        Exercise Level:
+        <select name="Exercise_Level">
+            <option>Low</option>
+            <option>Moderate</option>
+            <option>High</option>
+        </select><br>
+        Smoking Status:
+        <select name="Smoking_Status">
+            <option>Smoker</option>
+            <option>Non-Smoker</option>
+        </select><br><br>
+
+        <input type="submit" value="Predict">
+    </form>
+
+    {% if result is not none %}
+        <h2>Prediction: {{ result }}</h2>
+    {% endif %}
+</body>
+</html>
